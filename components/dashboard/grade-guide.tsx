@@ -26,7 +26,7 @@ interface LiberalCourse {
 }
 
 export interface MajorCourseItem extends CourseRecord {
-  grade: number; // 1~4 (0이면 전학년/미지정)
+  gradeNum: number; // 1~4 (0이면 전학년/미지정)
 }
 
 interface GradeGuideProps {
@@ -78,7 +78,7 @@ export function GradeGuide({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {grades.map((grade) => {
           const gradeLiberal = liberalList.filter((l) => l.이수학년 === grade);
-          const gradeMajor = majorCourses.filter((m) => m.grade === grade);
+          const gradeMajor = majorCourses.filter((m) => m.gradeNum === grade);
 
           return (
             <Card key={grade}>

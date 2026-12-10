@@ -69,7 +69,7 @@ async function DashboardContent({ searchParams }: PageProps) {
     .filter((c) => c.category === "전공기초" || c.category === "전공핵심")
     .map((c) => ({
       ...c,
-      grade: gradeById.get(c.id) ?? 0,
+      gradeNum: gradeById.get(c.id) ?? 0,
     }));
 
   const colleges = Array.from(new Set(allCourses.map((c) => c.college))).sort(
